@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17131c"><title>動く立ち絵 | 通常表情</title>
+<style>
+:root{color-scheme:dark;--bg:#17131c;--panel:#211b28;--line:#403449;--text:#f5edf7;--muted:#b9aabd;--accent:#d6a9d5;--power:1}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 30%,#302338 0%,var(--bg) 65%);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;display:flex;flex-direction:column;align-items:center}
+header{width:min(100%,760px);padding:18px 18px 8px;text-align:center}h1{font-size:18px;letter-spacing:.08em;margin:0 0 5px}header p{margin:0;color:var(--muted);font-size:12px}
+.stage-wrap{width:min(100vw,560px);padding:8px 12px 0;display:flex;justify-content:center;align-items:center;flex:1;min-height:0}
+.stage{position:relative;width:100%;aspect-ratio:1408/1760;overflow:hidden;isolation:isolate;filter:drop-shadow(0 12px 24px #0008);--px:0deg;--py:0deg}
+.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;will-change:transform}
+.back{z-index:1;transform-origin:50% 31%;animation:backSway 6.8s ease-in-out infinite}
+.face{z-index:2;transform-origin:50% 30%;animation:faceFloat 5.4s ease-in-out infinite}
+.collar{z-index:3;transform-origin:50% 43%;animation:bodyBreath 4.8s ease-in-out infinite}
+.coat{z-index:4;transform-origin:50% 45%;animation:bodyBreath 4.8s ease-in-out infinite}
+.mouth{z-index:5}.eyes{z-index:6}
+.orn-left{z-index:7;transform-origin:33% 35%;animation:ornamentLeft 3.7s ease-in-out infinite}
+.orn-right{z-index:8;transform-origin:65% 36%;animation:ornamentRight 4.1s ease-in-out infinite}
+.side-right{z-index:9;transform-origin:70% 31%;animation:sideRight 5.1s ease-in-out infinite}
+.side-left{z-index:10;transform-origin:32% 31%;animation:sideLeft 5.6s ease-in-out infinite}
+.bangs{z-index:11;transform-origin:50% 29%;animation:bangsSway 5.3s ease-in-out infinite}
+.stage.paused .layer{animation-play-state:paused!important}
+.stage.react .face,.stage.react .bangs{animation-duration:1.7s}
+@keyframes bodyBreath{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(calc(-3px * var(--power))) scale(1,1.003)}}
+@keyframes faceFloat{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(calc(-2px * var(--power))) rotate(calc(-.25deg * var(--power)))}70%{transform:translateY(calc(1px * var(--power))) rotate(calc(.2deg * var(--power)))}}
+@keyframes backSway{0%,100%{transform:rotate(calc(-.25deg * var(--power)))}50%{transform:rotate(calc(.35deg * var(--power)))}}
+@keyframes bangsSway{0%,100%{transform:rotate(calc(-.18deg * var(--power)))}50%{transform:rotate(calc(.28deg * var(--power)))}}
+@keyframes sideLeft{0%,100%{transform:rotate(calc(-.35deg * var(--power)))}50%{transform:rotate(calc(.5deg * var(--power)))}}
+@keyframes sideRight{0%,100%{transform:rotate(calc(.3deg * var(--power)))}50%{transform:rotate(calc(-.45deg * var(--power)))}}
+@keyframes ornamentLeft{0%,100%{transform:rotate(calc(-.7deg * var(--power)))}50%{transform:rotate(calc(1deg * var(--power)))}}
+@keyframes ornamentRight{0%,100%{transform:rotate(calc(.8deg * var(--power)))}50%{transform:rotate(calc(-1.1deg * var(--power)))}}
+.controls{width:min(100%,560px);padding:12px 18px calc(18px + env(safe-area-inset-bottom));}
+.panel{background:#211b28eF;border:1px solid var(--line);border-radius:16px;padding:14px;backdrop-filter:blur(12px)}
+.row{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}.buttons{display:flex;gap:8px;flex-wrap:wrap}
+button{border:1px solid #594762;background:#302638;color:var(--text);padding:9px 13px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}button.primary{background:#65466a;border-color:#8c6590}button:active{transform:scale(.97)}
+label{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin-top:13px}input{flex:1;accent-color:var(--accent);min-width:90px}
+.note{font-size:11px;color:var(--muted);line-height:1.55;margin:11px 2px 0}.hint{font-size:11px;color:#d9bfdc;text-align:center;margin-top:8px}
+@media(prefers-reduced-motion:reduce){.layer{animation:none!important}}
+</style></head>
+<body>
+<header><h1>通常表情 · WAITING MOTION</h1><p>パーツ分離式 / ブラウザで動く立ち絵デモ</p></header>
+<main class="stage-wrap"><div class="stage" id="stage" aria-label="動く立ち絵">
+<img class="layer back" src="parts/09_後髪_back_hair.png" alt="" draggable="false">
+<img class="layer face" src="parts/08_顔・耳・首ベース_face_neck_base.png" alt="" draggable="false">
+<img class="layer collar" src="parts/10_襟・インナー_collar_inner.png" alt="" draggable="false">
+<img class="layer coat" src="parts/11_羽織・結び飾り・肩_outer_coat.png" alt="" draggable="false">
+<img class="layer mouth" src="parts/07_口_mouth.png" alt="" draggable="false">
+<img class="layer eyes" src="parts/06_眉・閉じた目元_brows_eyes.png" alt="" draggable="false">
+<img class="layer orn-left" src="parts/04_左金紐・房飾り_ornament_left.png" alt="" draggable="false">
+<img class="layer orn-right" src="parts/05_右耳飾り・金紐_ornament_right.png" alt="" draggable="false">
+<img class="layer side-right" src="parts/03_右横髪_side_hair_right.png" alt="" draggable="false">
+<img class="layer side-left" src="parts/02_左横髪_side_hair_left.png" alt="" draggable="false">
+<img class="layer bangs" src="parts/01_前髪_bangs.png" alt="" draggable="false">
+</div></main>
+<section class="controls"><div class="panel"><div class="row"><div class="buttons"><button class="primary" id="pause">動きを止める</button><button id="react">呼びかける</button><button id="reset">リセット</button></div></div>
+<label>動きの強さ <input id="intensity" type="range" min="0" max="1.8" step="0.1" value="1"><span id="value">1.0</span></label>
+<p class="note">待機中は呼吸・頭・髪・飾りがそれぞれ少し違う周期で揺れます。「呼びかける」で一瞬だけ反応します。目元は今回の素材が閉じ目のため、瞬きはまだ入れていません。</p></div><p class="hint">キャラクターの表示エリアをタップ／クリックしても反応します。</p></section>
+<script>
+const stage=document.getElementById('stage'),pause=document.getElementById('pause'),react=document.getElementById('react'),intensity=document.getElementById('intensity'),value=document.getElementById('value');
+let paused=false,timer;
+function call(){stage.classList.remove('react');void stage.offsetWidth;stage.classList.add('react');clearTimeout(timer);timer=setTimeout(()=>stage.classList.remove('react'),950)}
+pause.addEventListener('click',()=>{paused=!paused;stage.classList.toggle('paused',paused);pause.textContent=paused?'動きを再開':'動きを止める'});
+react.addEventListener('click',call);stage.addEventListener('click',call);
+intensity.addEventListener('input',()=>{stage.style.setProperty('--power',intensity.value);value.textContent=Number(intensity.value).toFixed(1)});
+document.getElementById('reset').addEventListener('click',()=>{intensity.value=1;stage.style.setProperty('--power','1');value.textContent='1.0';paused=false;stage.classList.remove('paused','react');pause.textContent='動きを止める'});
+</script></body></html>
