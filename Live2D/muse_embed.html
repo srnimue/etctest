@@ -1,54 +1,11 @@
-<!doctype html>
-<html lang="ja"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="transparent">
-<title>冬青 Idle Character</title>
-<style>
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
-#soyo{position:relative;width:min(100vw,56.25vh);height:auto;aspect-ratio:887/1774;margin:auto;top:50%;transform:translateY(-50%);overflow:visible}
-.part{position:absolute;max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none;will-change:transform}
-#body{transform-origin:50.23184% 30.63624%}
-</style></head><body>
-<div id="soyo" aria-label="冬青の待機アニメーション">
-<img class="part" id="body" src="assets/body_underlay.png" alt="">
-<div id="layers"></div>
-</div>
-<script>
-(()=> {
-const W=887,H=1774,root=document.getElementById('soyo');
-const bodyMeta={"bbox":[118,317,765,1763],"size":[647,1446]}, data=[{"file":"assets/head_fixed.png","id":"headLayer","bbox":[285,28,595,330],"size":[310,302],"pivot":[443,286]},{"file":"assets/chain.png","id":"chain","bbox":[351,52,381,204],"size":[30,152],"pivot":[365,132]},{"file":"assets/tassel_left.png","id":"left","bbox":[386,216,409,267],"size":[23,51],"pivot":[397,220]},{"file":"assets/tassel_right.png","id":"right","bbox":[505,215,520,269],"size":[15,54],"pivot":[512,220]},{"file":"assets/hair.png","id":"hair","bbox":[312,8,554,201],"size":[242,193],"pivot":[433,112]}], layers=document.getElementById('layers');
-const body=document.getElementById('body');
-body.style.left=(bodyMeta.bbox[0]/W*100)+'%';body.style.top=(bodyMeta.bbox[1]/H*100)+'%';
-body.style.width=(bodyMeta.size[0]/W*100)+'%';body.style.height=(bodyMeta.size[1]/H*100)+'%';
-body.style.transformOrigin=((443-bodyMeta.bbox[0])/bodyMeta.size[0]*100)+'% '+((760-bodyMeta.bbox[1])/bodyMeta.size[1]*100)+'%';
-const els={};
-for(const d of data){
- const im=document.createElement('img');im.className='part';im.id=d.id;im.src=d.file;im.alt='';
- im.style.left=d.bbox[0]/W*100+'%';im.style.top=d.bbox[1]/H*100+'%';
- im.style.width=d.size[0]/W*100+'%';im.style.height=d.size[1]/H*100+'%';
- im.style.transformOrigin=((d.pivot[0]-d.bbox[0])/d.size[0]*100)+'% '+((d.pivot[1]-d.bbox[1])/d.size[1]*100)+'%';
- layers.appendChild(im);els[d.id]=im;
-}
-let start=performance.now(),raf=0,stopped=false,strength=1;
-function tick(now){
- if(!stopped){
-  const t=(now-start)/1000*2*Math.PI;
-  const tilt=.55*Math.sin(t+.25)*strength;
-  const breath=1+.0045*(.5+.5*Math.sin(t-.55))*strength;
-  body.style.transform=`scaleY(${breath})`;
-  els.headLayer.style.transform=`rotate(${tilt}deg)`;
-  els.chain.style.transform=`rotate(${tilt+.32*Math.sin(t+.1)*strength}deg)`;
-  els.left.style.transform=`rotate(${tilt+.85*Math.sin(t+.6)*strength}deg)`;
-  els.right.style.transform=`rotate(${tilt-.79*Math.sin(t+.9)*strength}deg)`;
-  els.hair.style.transform=`rotate(${tilt+.30*Math.sin(t+.35)*strength}deg)`;
- }
- raf=requestAnimationFrame(tick);
-}
-requestAnimationFrame(tick);
-window.SoyoIdle={
- pause(){stopped=true;},resume(){if(stopped){stopped=false;start=performance.now();}},
- setStrength(v){strength=Math.max(0,Math.min(1.5,Number(v)||0));},
- destroy(){cancelAnimationFrame(raf);root.remove();}
-};
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>冬青 Idle Character</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}#stage{position:relative;width:min(100vw,56.25vh);aspect-ratio:887/1774;margin:auto;top:50%;transform:translateY(-50%);overflow:visible}.part{position:absolute;max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none;will-change:transform}</style></head><body><div id="stage">
+<img class="part" style="left:13.303269%;top:0.450958%;width:72.942503%;height:98.928974%" src="assets/body_base.png" alt="">
+<div id="layers"></div></div><script>
+(()=>{const W=887,H=1774,data=[{"file":"assets/chain.png","id":"chain","bbox":[351,52,381,204],"size":[30,152],"pivot":[365,132]},{"file":"assets/tassel_left.png","id":"left","bbox":[386,216,409,267],"size":[23,51],"pivot":[397,220]},{"file":"assets/tassel_right.png","id":"right","bbox":[505,215,520,269],"size":[15,54],"pivot":[512,220]}],root=document.getElementById('layers'),els={};
+for(const d of data){const im=document.createElement('img');im.className='part';im.src=d.file;im.alt='';im.style.left=d.bbox[0]/W*100+'%';im.style.top=d.bbox[1]/H*100+'%';im.style.width=d.size[0]/W*100+'%';im.style.height=d.size[1]/H*100+'%';im.style.transformOrigin=((d.pivot[0]-d.bbox[0])/d.size[0]*100)+'% '+((d.pivot[1]-d.bbox[1])/d.size[1]*100)+'%';root.appendChild(im);els[d.id]=im;}
+let running=true,start=performance.now(),strength=1,raf=0;
+function tick(now){if(running){const t=(now-start)/1000*2*Math.PI;els.chain.style.transform=`rotate(${.22*Math.sin(t+.1)*strength}deg)`;els.left.style.transform=`rotate(${.70*Math.sin(t+.6)*strength}deg)`;els.right.style.transform=`rotate(${- .65*Math.sin(t+.9)*strength}deg)`;}raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick);
+window.SoyoIdle={pause(){running=false},resume(){running=true;start=performance.now()},setStrength(v){strength=Math.max(0,Math.min(1.5,Number(v)||0))},destroy(){cancelAnimationFrame(raf);document.getElementById('stage').remove()}};
 })();
 </script></body></html>

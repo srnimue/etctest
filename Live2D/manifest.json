@@ -1,40 +1,24 @@
 {
-  "batch": 104,
+  "package": {
+    "name": "Soyo Muse Handoff Package",
+    "version": "1.1",
+    "status": "stability revision"
+  },
   "canvas": [
     887,
     1774
   ],
-  "cropped_assets": {
-    "body_underlay.png": {
+  "assets": {
+    "body_base.png": {
       "bbox": [
         118,
-        317,
+        8,
         765,
         1763
       ],
       "size": [
         647,
-        1446
-      ],
-      "original_canvas": [
-        887,
-        1774
-      ]
-    },
-    "head_fixed.png": {
-      "bbox": [
-        285,
-        28,
-        595,
-        330
-      ],
-      "size": [
-        310,
-        302
-      ],
-      "original_canvas": [
-        887,
-        1774
+        1755
       ]
     },
     "chain.png": {
@@ -47,10 +31,6 @@
       "size": [
         30,
         152
-      ],
-      "original_canvas": [
-        887,
-        1774
       ]
     },
     "tassel_left.png": {
@@ -63,10 +43,6 @@
       "size": [
         23,
         51
-      ],
-      "original_canvas": [
-        887,
-        1774
       ]
     },
     "tassel_right.png": {
@@ -79,48 +55,10 @@
       "size": [
         15,
         54
-      ],
-      "original_canvas": [
-        887,
-        1774
-      ]
-    },
-    "hair.png": {
-      "bbox": [
-        312,
-        8,
-        554,
-        201
-      ],
-      "size": [
-        242,
-        193
-      ],
-      "original_canvas": [
-        887,
-        1774
       ]
     }
   },
-  "runtime_layers": [
-    {
-      "file": "assets/head_fixed.png",
-      "id": "headLayer",
-      "bbox": [
-        285,
-        28,
-        595,
-        330
-      ],
-      "size": [
-        310,
-        302
-      ],
-      "pivot": [
-        443,
-        286
-      ]
-    },
+  "animated_layers": [
     {
       "file": "assets/chain.png",
       "id": "chain",
@@ -174,35 +112,20 @@
         512,
         220
       ]
-    },
-    {
-      "file": "assets/hair.png",
-      "id": "hair",
-      "bbox": [
-        312,
-        8,
-        554,
-        201
-      ],
-      "size": [
-        242,
-        193
-      ],
-      "pivot": [
-        433,
-        112
-      ]
     }
   ],
-  "status": "compact runtime prototype; cropped transparent PNG layers",
-  "package": {
-    "name": "Soyo Muse Handoff Package",
-    "version": "1.0",
-    "entrypoints": [
-      "index.html",
-      "muse_embed.html"
-    ],
-    "external_dependencies": [],
-    "format": "transparent PNG layers + HTML/CSS/JavaScript"
+  "disabled_motion": [
+    "head_tilt",
+    "body_breathing",
+    "hair_sway"
+  ],
+  "enabled_motion": [
+    "chain_sway",
+    "left_tassel_sway",
+    "right_tassel_sway"
+  ],
+  "rest_pose_difference": {
+    "mean_abs_channel": 0.029402848866694035,
+    "pixels_over_3": 1756
   }
 }

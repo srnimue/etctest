@@ -1,79 +1,51 @@
-<!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111019"><title>冬青 | Compact Idle Character</title>
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111019"><title>冬青 | Stable Idle Preview</title>
 <style>
 :root{color-scheme:dark;--bg:#111019;--panel:#211d2b;--ink:#f1edf7;--muted:#b9afc8;--accent:#bd91ed}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,sans-serif}
 main{max-width:700px;margin:auto;padding:16px}h1{font-size:20px;margin:4px 0 6px}.sub{color:var(--muted);font-size:13px;margin:0 0 14px}
 .stage{display:flex;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#342b43,#17141f 68%);border:1px solid #443a55;border-radius:18px;padding:12px;overflow:hidden}
-.figure{position:relative;width:min(100%,340px);aspect-ratio:887/1774;overflow:visible}
-.part{position:absolute;max-width:none;pointer-events:none;will-change:transform}
-#body{left:0;top:0;width:100%;height:100%;transform-origin:49.94% 42.84%}
+.figure{position:relative;width:min(100%,340px);aspect-ratio:887/1774}
+.part{position:absolute;max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none;will-change:transform}
+#base{left:13.303269%;top:0.450958%;width:72.942503%;height:98.928974%}
 .panel{margin-top:12px;padding:14px;background:var(--panel);border:1px solid #40364f;border-radius:15px}
 .row{display:flex;align-items:center;gap:10px;margin:10px 0}.row label{width:82px;color:var(--muted);font-size:13px}
 input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
-input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px}
 button{background:#4b3a60;color:white;border:0;border-radius:10px;padding:10px 14px;font-weight:600}
 .note{font-size:12px;color:var(--muted);line-height:1.6;margin:12px 0 0}
-</style></head><body><main>
-<h1>冬青｜軽量待機モーション</h1><p class="sub">Batch 104 · 透過領域をトリミングした軽量実行版</p>
-<div class="stage"><div class="figure" id="figure">
-<img class="part" id="body" src="assets/body_underlay.png" alt="冬青">
-<div id="parts"></div>
-</div></div>
+</style></head><body><main><h1>冬青｜安定版 待機プレビュー</h1><p class="sub">Batch 105 · 顔・髪・肩・胴体を一枚絵として固定し、装飾のみ独立可動</p>
+<div class="stage"><div class="figure" id="figure"><img class="part" id="base" src="assets/body_base.png" alt="冬青">
+<div id="layers"></div></div></div>
 <section class="panel">
-<div class="row"><label>動きの強さ</label><input id="strength" type="range" min="0" max="150" value="100"></div>
+<div class="row"><label>揺れの強さ</label><input id="strength" type="range" min="0" max="150" value="100"></div>
 <div class="row"><label>速度</label><input id="speed" type="range" min="30" max="180" value="100"></div>
-<div class="checks">
-<label class="check"><input id="breath" type="checkbox" checked> 呼吸</label>
-<label class="check"><input id="head" type="checkbox" checked> 頭部の傾き</label>
-<label class="check"><input id="hairOn" type="checkbox" checked> 髪の揺れ</label>
-<label class="check"><input id="acc" type="checkbox" checked> 装飾の揺れ</label>
-</div>
 <div><button id="toggle">一時停止</button> <button id="reset">リセット</button></div>
-<p class="note">透明部分を切り詰め、表示時に元の座標へ配置する方式に変更しました。元のレイヤー分けと動きは維持しています。簡易2D変形であり、Live2D Cubism形式ではありません。</p>
+<p class="note">顔・鼻・前髪・肩の重なりを元絵のまま固定しました。頭部傾きと呼吸は継ぎ目が発生するため一旦停止し、チェーンと左右房飾りのみを個別に揺らします。</p>
 </section></main>
 <script>
-const W=887,H=1774,el=id=>document.getElementById(id);
-const data=[{"file":"assets/head_fixed.png","id":"headLayer","bbox":[285,28,595,330],"size":[310,302],"pivot":[443,286]},{"file":"assets/chain.png","id":"chain","bbox":[351,52,381,204],"size":[30,152],"pivot":[365,132]},{"file":"assets/tassel_left.png","id":"left","bbox":[386,216,409,267],"size":[23,51],"pivot":[397,220]},{"file":"assets/tassel_right.png","id":"right","bbox":[505,215,520,269],"size":[15,54],"pivot":[512,220]},{"file":"assets/hair.png","id":"hair","bbox":[312,8,554,201],"size":[242,193],"pivot":[433,112]}];
-const parts=el('parts');
-const bodyMeta={"bbox":[118,317,765,1763],"size":[647,1446]};
-el('body').style.left=(bodyMeta.bbox[0]/W*100)+'%';
-el('body').style.top=(bodyMeta.bbox[1]/H*100)+'%';
-el('body').style.width=(bodyMeta.size[0]/W*100)+'%';
-el('body').style.height=(bodyMeta.size[1]/H*100)+'%';
-el('body').style.transformOrigin=((443-bodyMeta.bbox[0])/bodyMeta.size[0]*100)+'% '+((760-bodyMeta.bbox[1])/bodyMeta.size[1]*100)+'%';
+(()=> {
+const W=887,H=1774,meta={"bbox":[118,8,765,1763],"size":[647,1755]},data=[{"file":"assets/chain.png","id":"chain","bbox":[351,52,381,204],"size":[30,152],"pivot":[365,132]},{"file":"assets/tassel_left.png","id":"left","bbox":[386,216,409,267],"size":[23,51],"pivot":[397,220]},{"file":"assets/tassel_right.png","id":"right","bbox":[505,215,520,269],"size":[15,54],"pivot":[512,220]}],root=document.getElementById('figure');
+const base=document.getElementById('base'),layers=document.getElementById('layers');
+const els={};
 for(const d of data){
  const im=document.createElement('img');im.className='part';im.id=d.id;im.src=d.file;im.alt='';
- im.style.left=(d.bbox[0]/W*100)+'%';im.style.top=(d.bbox[1]/H*100)+'%';
- im.style.width=(d.size[0]/W*100)+'%';im.style.height=(d.size[1]/H*100)+'%';
- const px=(d.pivot[0]-d.bbox[0])/d.size[0]*100,py=(d.pivot[1]-d.bbox[1])/d.size[1]*100;
- im.style.transformOrigin=px+'% '+py+'%';parts.appendChild(im);
+ im.style.left=d.bbox[0]/W*100+'%';im.style.top=d.bbox[1]/H*100+'%';
+ im.style.width=d.size[0]/W*100+'%';im.style.height=d.size[1]/H*100+'%';
+ im.style.transformOrigin=((d.pivot[0]-d.bbox[0])/d.size[0]*100)+'% '+((d.pivot[1]-d.bbox[1])/d.size[1]*100)+'%';
+ layers.appendChild(im);els[d.id]=im;
 }
 let running=true,start=performance.now(),strength=1,speed=1;
-el('strength').oninput=e=>strength=Number(e.target.value)/100;
-el('speed').oninput=e=>speed=Number(e.target.value)/100;
-function tick(now){
- if(running){
-  const t=(now-start)/1000*speed*2*Math.PI;
-  const h=el('head').checked,a=el('acc').checked,ha=el('hairOn').checked;
-  const tilt=h ? .55*Math.sin(t+.25)*strength : 0;
-  const breath=el('breath').checked ? 1+.0045*(.5+.5*Math.sin(t-.55))*strength : 1;
-  el('body').style.transform=`scaleY(${breath})`;
-  for(const d of data){
-   let deg=tilt;
-   if(d.id==='chain'&&a)deg+=.32*Math.sin(t+.1)*strength;
-   if(d.id==='left'&&a)deg+=.85*Math.sin(t+.6)*strength;
-   if(d.id==='right'&&a)deg-=.79*Math.sin(t+.9)*strength;
-   if(d.id==='hair'&&ha)deg+=.30*Math.sin(t+.35)*strength;
-   el(d.id).style.transform=`rotate(${deg}deg)`;
-  }
- }
- requestAnimationFrame(tick);
-}
-el('toggle').onclick=()=>{running=!running;el('toggle').textContent=running?'一時停止':'再生';if(running)start=performance.now()};
-el('reset').onclick=()=>{strength=1;speed=1;el('strength').value=100;el('speed').value=100;['breath','head','hairOn','acc'].forEach(id=>el(id).checked=true);running=true;el('toggle').textContent='一時停止';start=performance.now()};
+const amps={chain:.22,left:.70,right:.65},phase={chain:.1,left:.6,right:.9};
+function tick(now){if(running){const t=(now-start)/1000*speed*2*Math.PI;
+ els.chain.style.transform=`rotate(${amps.chain*Math.sin(t+phase.chain)*strength}deg)`;
+ els.left.style.transform=`rotate(${amps.left*Math.sin(t+phase.left)*strength}deg)`;
+ els.right.style.transform=`rotate(${-amps.right*Math.sin(t+phase.right)*strength}deg)`;
+ }requestAnimationFrame(tick)}
+document.getElementById('strength').oninput=e=>strength=Number(e.target.value)/100;
+document.getElementById('speed').oninput=e=>speed=Number(e.target.value)/100;
+document.getElementById('toggle').onclick=()=>{running=!running;document.getElementById('toggle').textContent=running?'一時停止':'再生';if(running)start=performance.now()};
+document.getElementById('reset').onclick=()=>{strength=1;speed=1;document.getElementById('strength').value=100;document.getElementById('speed').value=100;running=true;document.getElementById('toggle').textContent='一時停止';start=performance.now()};
 requestAnimationFrame(tick);
+})();
 </script></body></html>
